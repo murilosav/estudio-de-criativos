@@ -1,0 +1,61 @@
+{
+  "tema": "religioso",
+  "provedor": "fish-audio",
+  "rotacao": "Uma voz por criativo. Revezar as vozes aprovadas para a finalidade do lote.",
+  "vozes": [
+    {
+      "reference_id": "ef4ed555c9d34d198b5af0bda25554e6",
+      "nome_no_catalogo": "Lula do antigo testamento",
+      "url": "https://fish.audio/m/ef4ed555c9d34d198b5af0bda25554e6",
+      "autorizacao_para_publicidade": "a confirmar"
+    },
+    {
+      "reference_id": "445f015ac23a439c87e38d4070b8be6b",
+      "nome_no_catalogo": "Narrador",
+      "url": "https://fish.audio/m/445f015ac23a439c87e38d4070b8be6b",
+      "autorizacao_para_publicidade": "verificar condições do modelo"
+    },
+    {
+      "reference_id": "00a67dc865524b94a45013f9941f25ee",
+      "nome_no_catalogo": "Ana Castela",
+      "url": "https://fish.audio/m/00a67dc865524b94a45013f9941f25ee",
+      "autorizacao_para_publicidade": "a confirmar"
+    },
+    {
+      "reference_id": "faa68c9fd4c7447eaae55ea6fb3fd1e0",
+      "nome_no_catalogo": "religioso",
+      "url": "https://fish.audio/m/faa68c9fd4c7447eaae55ea6fb3fd1e0",
+      "autorizacao_para_publicidade": "verificar condições do modelo"
+    },
+    {
+      "reference_id": "cf24cc27d69e4951a908151818f772d6",
+      "nome_no_catalogo": "pastor",
+      "url": "https://fish.audio/m/cf24cc27d69e4951a908151818f772d6",
+      "autorizacao_para_publicidade": "verificar condições do modelo"
+    },
+    {
+      "reference_id": "ac9dacd7a6f049919efac268e496621a",
+      "nome_no_catalogo": "Voz Inspiradora",
+      "url": "https://fish.audio/m/ac9dacd7a6f049919efac268e496621a",
+      "autorizacao_para_publicidade": "verificar condições do modelo"
+    },
+    {
+      "reference_id": "61d79b72e4ec45b7b4ab0873b038d17c",
+      "nome_no_catalogo": "Narrador Inspirador",
+      "url": "https://fish.audio/m/61d79b72e4ec45b7b4ab0873b038d17c",
+      "autorizacao_para_publicidade": "verificar condições do modelo"
+    },
+    {
+      "reference_id": "8e6d63969da44141a69000df435247b1",
+      "nome_no_catalogo": "Narrador Inspirador",
+      "url": "https://fish.audio/m/8e6d63969da44141a69000df435247b1",
+      "autorizacao_para_publicidade": "verificar condições do modelo"
+    },
+    {
+      "reference_id": "074aae4d9df44991b3ea5eaea073ffaf",
+      "nome_no_catalogo": "Voz Inspiradora Masculina",
+      "url": "https://fish.audio/m/074aae4d9df44991b3ea5eaea073ffaf",
+      "autorizacao_para_publicidade": "verificar condições do modelo"
+    }
+  ]
+}

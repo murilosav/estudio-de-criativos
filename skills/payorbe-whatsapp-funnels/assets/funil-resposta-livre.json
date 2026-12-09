@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "kind": "payorbe.whatsapp.funnel",
+  "name": "Exemplo — Entrega gratuita",
+  "trigger_type": "inbound_message",
+  "trigger_config": {
+    "keywords": []
+  },
+  "editor": {
+    "blocks": [
+      {
+        "id": "convite",
+        "title": "Convite para receber o guia",
+        "color": "purple",
+        "x": 510,
+        "y": 100,
+        "node_refs": [
+          "pausa",
+          "convite",
+          "espera"
+        ]
+      },
+      {
+        "id": "entrega",
+        "title": "Entrega gratuita",
+        "color": "green",
+        "x": 1010,
+        "y": 100,
+        "node_refs": [
+          "entrega"
+        ]
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "ref": "inicio",
+      "type": "start",
+      "x": 80,
+      "y": 100,
+      "config": {}
+    },
+    {
+      "ref": "pausa",
+      "type": "delay",
+      "x": 510,
+      "y": 100,
+      "config": {
+        "unit": "seconds",
+        "amount": 3
+      }
+    },
+    {
+      "ref": "convite",
+      "type": "send_text",
+      "x": 510,
+      "y": 170,
+      "config": {
+        "text": "Oi! Posso te mandar o guia gratuito por aqui?"
+      }
+    },
+    {
+      "ref": "espera",
+      "type": "wait_for_reply",
+      "x": 510,
+      "y": 240,
+      "config": {
+        "timeout_minutes": 20
+      }
+    },
+    {
+      "ref": "entrega",
+      "type": "send_media",
+      "x": 1010,
+      "y": 100,
+      "config": {
+        "kind": "document",
+        "caption": "Aqui está o guia completo. Aproveite! 💜",
+        "_needs_upload": true,
+        "_description": "Anexe o PDF completo do guia."
+      }
+    },
+    {
+      "ref": "fim",
+      "type": "end",
+      "x": 1500,
+      "y": 100,
+      "config": {}
+    }
+  ],
+  "edges": [
+    {
+      "from": "inicio",
+      "to": "pausa",
+      "label": "",
+      "condition_value": {},
+      "position": 0
+    },
+    {
+      "from": "pausa",
+      "to": "convite",
+      "label": "",
+      "condition_value": {},
+      "position": 0
+    },
+    {
+      "from": "convite",
+      "to": "espera",
+      "label": "",
+      "condition_value": {},
+      "position": 0
+    },
+    {
+      "from": "espera",
+      "to": "entrega",
+      "label": "Qualquer resposta",
+      "condition_value": {},
+      "position": 0
+    },
+    {
+      "from": "espera",
+      "to": "fim",
+      "label": "Sem resposta",
+      "condition_value": {
+        "match": "timeout"
+      },
+      "position": 1
+    },
+    {
+      "from": "entrega",
+      "to": "fim",
+      "label": "",
+      "condition_value": {},
+      "position": 0
+    }
+  ],
+  "pending_imports": [
+    {
+      "ref": "entrega",
+      "kind": "media",
+      "media_kind": "document",
+      "count": 1,
+      "description": "Anexe o PDF completo do guia."
+    }
+  ]
+}
