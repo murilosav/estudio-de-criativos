@@ -15,11 +15,17 @@
 - Trate música, fala e efeitos separadamente. Reforce transições que marcam uma mudança real e reduza a trilha sob a fala. Use a música para preencher os respiros. Confira as palavras de passagem e os picos no MP4 final.
 - Para CTA em overlay, mantenha o cartão estável mesmo quando o fundo muda. Preserve a última palavra e deixe o tempo de leitura combinado para aquele funil.
 
+## Vozes do Fish Audio
+
+- O banco salvo vale para todo nicho ou subnicho religioso. Combine a voz com o público, tom e papel de cada fala. No lote, alterne os modelos que se encaixam na proposta. Se o usuário indicar IDs específicos para o criativo, use os indicados.
+- Para os demais nichos, obtenha os IDs ou links das vozes escolhidas antes da síntese. Aproveite as escolhas informadas no briefing e pergunte apenas pelos papéis que ainda precisam de voz. Use o ID do modelo como `reference_id`.
+- Em testes gratuitos, selecione explicitamente `s2.1-pro-free` e trate indisponibilidade sem trocar automaticamente para um modelo pago. Guarde os takes por texto, voz e modelo. Para vozes de terceiros, confirme que o uso publicitário é autorizado.
+
 ## Referência aprovada para dízimo
 
 - Use púlpito, oração, congregação e Bíblia quando sustentarem a fala. A apresentadora pode voltar em planos próprios de consulta ou escuta. O PDF fica fora da imagem.
 - A chamada curta, o tutorial, o exemplo de oração, a história e o ensaio a duas vozes são opções de estrutura. Escreva a referência bíblica como **2 Coríntios 9:7** e preserve a promessa de entrega gratuita do guia.
-- No CTA de WhatsApp aprovado, deixe sete segundos só de trilha e vídeo em movimento após a última fala, com o letreiro fixo. Use o [banco religioso](vozes-religiosas.json) no Fish Audio. Em testes gratuitos, selecione explicitamente `s2.1-pro-free` e trate indisponibilidade sem trocar automaticamente para um modelo pago. Guarde os takes por texto, voz e modelo. Para vozes de terceiros, confirme que o uso publicitário é autorizado.
+- No CTA de WhatsApp aprovado, deixe sete segundos só de trilha e vídeo em movimento após a última fala, com o letreiro fixo.
 
 ## MP4 para entrega
 
