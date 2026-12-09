@@ -3,10 +3,12 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+IDENTIFIER = re.compile(rb"(?i)(?:Lav[cf]\d{2}\.\d+\.\d+|x26[45] - core|h264_videotoolbox|SCRIPTA)")
 FORMAT_TAGS = {"major_brand", "minor_version", "compatible_brands"}
 STREAM_TAGS = {"language": "und", "handler_name": ("VideoHandler", "SoundHandler"), "vendor_id": "[0][0][0][0]"}
 
@@ -40,6 +42,17 @@ def verify(before, after):
             raise ValueError(f"Tag inesperada na trilha: {key}={value}")
 
 
+def encoder_identifiers(file):
+    suffix = b""
+    with file.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            data = suffix + block
+            if IDENTIFIER.search(data):
+                return True
+            suffix = data[-80:]
+    return False
+
+
 def export(source, output):
     before = probe(source)
     if [s.get("codec_name") for s in before["streams"]] != ["h264", "aac"]:
@@ -47,15 +60,24 @@ def export(source, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="mp4-limpo-", dir=output.parent) as scratch:
         staged = Path(scratch) / "final.mp4"
-        subprocess.run([
+        args = [
             "ffmpeg", "-nostdin", "-v", "error", "-i", str(source),
             "-map", "0:v:0", "-map", "0:a:0", "-map_metadata", "-1", "-map_chapters", "-1",
             "-map_metadata:s:v", "-1", "-map_metadata:s:a", "-1",
             "-metadata", "encoder=", "-metadata:s:v", "encoder=",
             "-metadata:s:v:0", "handler_name=VideoHandler", "-metadata:s:a:0", "handler_name=SoundHandler",
             "-fflags", "+bitexact", "-c", "copy", "-bsf:v", "filter_units=remove_types=6",
-            "-movflags", "+faststart", str(staged),
-        ], check=True)
+            "-movflags", "+faststart",
+        ]
+        subprocess.run([*args, str(staged)], check=True)
+        if encoder_identifiers(staged):
+            recoded = staged.with_name("final-limpo.mp4")
+            subprocess.run([
+                *args, "-c:a", "aac", "-b:a", "320k", "-flags:a", "+bitexact", str(recoded),
+            ], check=True)
+            recoded.replace(staged)
+            if encoder_identifiers(staged):
+                raise ValueError("Assinatura textual de software permanece no fluxo de mídia.")
         after = probe(staged)
         verify(before, after)
         staged.replace(output)

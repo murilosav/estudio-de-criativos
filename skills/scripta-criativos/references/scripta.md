@@ -15,6 +15,6 @@ Use o Fish Audio com o `reference_id` listado em `vozes-religiosas.json`. Em tes
 
 ## MP4 para entrega
 
-Depois da última mixagem, use o script para H.264 SDR + AAC. Ele remuxa mantendo os codecs, remove tags de usuário, capítulos e mensagens SEI do fluxo de vídeo, e verifica resolução, duração e tags restantes. Trate outros formatos à parte para preservar recursos como HDR, legendas em trilha ou áudio espacial. Abra os MP4s finais e confira o primeiro e último quadro, a fala e o CTA após o remux.
+Depois da última mixagem, use o script para H.264 SDR + AAC. Ele remuxa mantendo os codecs, remove tags de usuário, capítulos e mensagens SEI do vídeo, e verifica resolução, duração e tags restantes. Se o AAC ainda carrega uma assinatura textual conhecida do codificador, ele reexporta o áudio em modo que omite a assinatura e verifica de novo. Trate outros formatos à parte para preservar recursos como HDR, legendas em trilha ou áudio espacial. Abra os MP4s finais e confira o primeiro e último quadro, a fala e o CTA após o remux.
 
 O MP4 ainda inclui informações técnicas que permitem sua reprodução. Não há evidência de que ocultar o editor melhore a entrega em redes sociais. Mantenha a fonte e a autorização registradas no manifesto, fora do MP4.
